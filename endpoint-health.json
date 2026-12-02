@@ -1,6 +1,6 @@
 {
   "_doc": "Written by tools/endpoint-watch when an endpoint goes down or recovers, and weekly so the schedule stays enabled.",
-  "heartbeat_at": "2026-11-25T01:33:23.961Z",
+  "heartbeat_at": "2026-12-02T16:43:02.889Z",
   "down": [
     "qq_transmart"
   ],
@@ -8,181 +8,181 @@
     "bing": {
       "down": false,
       "last": "ok",
-      "ms": 834,
-      "last_ok": "2026-11-25T01:33:23.961Z"
+      "ms": 810,
+      "last_ok": "2026-12-02T16:43:02.889Z"
     },
     "edge_stt": {
       "down": false,
       "last": "ok",
-      "ms": 4546,
-      "last_ok": "2026-11-25T01:33:23.961Z"
+      "ms": 5102,
+      "last_ok": "2026-12-02T16:43:02.889Z"
     },
     "google_free https://clients5.google.com/translate_a/t?client=dict-chrome-ex": {
       "down": false,
       "last": "ok",
-      "ms": 1264,
-      "last_ok": "2026-11-25T01:33:23.961Z"
+      "ms": 1255,
+      "last_ok": "2026-12-02T16:43:02.889Z"
     },
     "google_free https://translate.google.com/translate_a/single?client=gtx": {
       "down": false,
-      "last": "soft",
-      "ms": 10000,
-      "last_ok": "2026-11-24T05:54:58.894Z"
+      "last": "ok",
+      "ms": 1251,
+      "last_ok": "2026-12-02T16:43:02.889Z"
     },
     "google_free https://translate.google.com/translate_a/t?client=dict-chrome-ex": {
       "down": false,
       "last": "ok",
-      "ms": 1247,
-      "last_ok": "2026-11-25T01:33:23.961Z"
+      "ms": 1257,
+      "last_ok": "2026-12-02T16:43:02.889Z"
     },
     "google_free https://translate.googleapis.com/translate_a/single?client=gtx": {
       "down": false,
       "last": "ok",
-      "ms": 1300,
-      "last_ok": "2026-11-25T01:33:23.961Z"
+      "ms": 1294,
+      "last_ok": "2026-12-02T16:43:02.889Z"
     },
     "google_free https://translate.googleapis.com/translate_a/t?client=gtx": {
       "down": false,
       "last": "ok",
-      "ms": 1246,
-      "last_ok": "2026-11-25T01:33:23.961Z"
+      "ms": 1252,
+      "last_ok": "2026-12-02T16:43:02.889Z"
     },
     "keyed:alibaba": {
       "down": false,
       "last": "ok",
-      "ms": 1625,
-      "last_ok": "2026-11-25T01:33:23.961Z"
+      "ms": 1457,
+      "last_ok": "2026-12-02T16:43:02.889Z"
     },
     "keyed:azure_translator": {
       "down": false,
       "last": "ok",
-      "ms": 1390,
-      "last_ok": "2026-11-25T01:33:23.961Z"
+      "ms": 1506,
+      "last_ok": "2026-12-02T16:43:02.889Z"
     },
     "keyed:azure_translator_cn": {
       "down": false,
       "last": "ok",
-      "ms": 3465,
-      "last_ok": "2026-11-25T01:33:23.961Z"
+      "ms": 3223,
+      "last_ok": "2026-12-02T16:43:02.889Z"
     },
     "keyed:baidu": {
       "down": false,
       "last": "ok",
-      "ms": 3564,
-      "last_ok": "2026-11-25T01:33:23.961Z"
+      "ms": 2835,
+      "last_ok": "2026-12-02T16:43:02.889Z"
     },
     "keyed:caiyun": {
       "down": false,
       "last": "ok",
-      "ms": 4476,
-      "last_ok": "2026-11-25T01:33:23.961Z"
+      "ms": 3867,
+      "last_ok": "2026-12-02T16:43:02.889Z"
     },
     "keyed:deepl_free": {
       "down": false,
       "last": "ok",
-      "ms": 1633,
-      "last_ok": "2026-11-25T01:33:23.961Z"
+      "ms": 1764,
+      "last_ok": "2026-12-02T16:43:02.889Z"
     },
     "keyed:deepl_pro": {
       "down": false,
       "last": "ok",
-      "ms": 1623,
-      "last_ok": "2026-11-25T01:33:23.961Z"
+      "ms": 1787,
+      "last_ok": "2026-12-02T16:43:02.889Z"
     },
     "keyed:deepseek": {
       "down": false,
       "last": "ok",
-      "ms": 757,
-      "last_ok": "2026-11-25T01:33:23.961Z"
+      "ms": 692,
+      "last_ok": "2026-12-02T16:43:02.889Z"
     },
     "keyed:gemini": {
       "down": false,
       "last": "ok",
-      "ms": 127,
-      "last_ok": "2026-11-25T01:33:23.961Z"
+      "ms": 180,
+      "last_ok": "2026-12-02T16:43:02.889Z"
     },
     "keyed:google_tllm": {
       "down": false,
       "last": "ok",
-      "ms": 2796,
-      "last_ok": "2026-11-25T01:33:23.961Z"
+      "ms": 2223,
+      "last_ok": "2026-12-02T16:43:02.889Z"
     },
     "keyed:groq": {
       "down": false,
       "last": "ok",
-      "ms": 297,
-      "last_ok": "2026-11-25T01:33:23.961Z"
+      "ms": 540,
+      "last_ok": "2026-12-02T16:43:02.889Z"
     },
     "keyed:moonshot": {
       "down": false,
       "last": "ok",
-      "ms": 1744,
-      "last_ok": "2026-11-25T01:33:23.961Z"
+      "ms": 1718,
+      "last_ok": "2026-12-02T16:43:02.889Z"
     },
     "keyed:moonshot_global": {
       "down": false,
       "last": "ok",
-      "ms": 857,
-      "last_ok": "2026-11-25T01:33:23.961Z"
+      "ms": 759,
+      "last_ok": "2026-12-02T16:43:02.889Z"
     },
     "keyed:openai": {
       "down": false,
       "last": "ok",
-      "ms": 191,
-      "last_ok": "2026-11-25T01:33:23.961Z"
+      "ms": 206,
+      "last_ok": "2026-12-02T16:43:02.889Z"
     },
     "keyed:openrouter": {
       "down": false,
       "last": "ok",
-      "ms": 244,
-      "last_ok": "2026-11-25T01:33:23.961Z"
+      "ms": 460,
+      "last_ok": "2026-12-02T16:43:02.889Z"
     },
     "keyed:papago": {
       "down": false,
       "last": "ok",
-      "ms": 3255,
-      "last_ok": "2026-11-25T01:33:23.961Z"
+      "ms": 3183,
+      "last_ok": "2026-12-02T16:43:02.889Z"
     },
     "keyed:plamo": {
       "down": false,
       "last": "ok",
-      "ms": 3190,
-      "last_ok": "2026-11-25T01:33:23.961Z"
+      "ms": 2610,
+      "last_ok": "2026-12-02T16:43:02.889Z"
     },
     "keyed:tencent": {
       "down": false,
       "last": "ok",
-      "ms": 3704,
-      "last_ok": "2026-11-25T01:33:23.961Z"
+      "ms": 3727,
+      "last_ok": "2026-12-02T16:43:02.889Z"
     },
     "keyed:volcano": {
       "down": false,
       "last": "ok",
-      "ms": 5387,
-      "last_ok": "2026-11-25T01:33:23.961Z"
+      "ms": 4561,
+      "last_ok": "2026-12-02T16:43:02.889Z"
     },
     "keyed:yandex": {
       "down": false,
       "last": "ok",
-      "ms": 3766,
-      "last_ok": "2026-11-25T01:33:23.961Z"
+      "ms": 3720,
+      "last_ok": "2026-12-02T16:43:02.889Z"
     },
     "keyed:youdao": {
       "down": false,
       "last": "ok",
-      "ms": 4206,
-      "last_ok": "2026-11-25T01:33:23.961Z"
+      "ms": 4461,
+      "last_ok": "2026-12-02T16:43:02.889Z"
     },
     "mymemory": {
       "down": false,
       "last": "ok",
-      "ms": 1288,
-      "last_ok": "2026-11-25T01:33:23.961Z"
+      "ms": 1540,
+      "last_ok": "2026-12-02T16:43:02.889Z"
     },
     "qq_transmart": {
       "down": true,
       "last": "soft",
-      "ms": 1297,
+      "ms": 1355,
       "last_ok": "2026-10-11T20:54:29.588Z"
     }
   }
