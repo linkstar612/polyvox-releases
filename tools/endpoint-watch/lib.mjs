@@ -9,8 +9,8 @@
 // throttled: 429, a challenge page, a /sorry/ redirect. The watch runs on
 //   datacenter addresses that Google throttles far more than a home
 //   connection, so throttled never counts against an endpoint.
-// hard: DNS failure, 404/410, a 200 whose body does not parse or hands the
-//   input back untranslated.
+// hard: DNS failure, a rejected TLS certificate, 404/410, a 200 whose body
+//   does not parse or hands the input back untranslated.
 // soft: 5xx, timeouts, resets, other transport errors.
 //
 // A response is `{status, headers, body}` (headers a Headers or a plain
@@ -18,8 +18,67 @@
 
 export const verdict = (cls, why, ms = 0) => ({ cls, why: String(why).slice(0, 120), ms });
 
-/** Transport error code to class. NXDOMAIN is the one that means the host is gone. */
-export const transportClass = (code) => (code === 'ENOTFOUND' ? 'hard' : 'soft');
+// A certificate the client rejects. No retry fixes these and the app refuses
+// them too, so they are hard: QQ TranSmart's certificate expired on
+// 2026-10-11 and the watch, counting it as soft, took six runs to call it.
+export const CERT_CODES = new Set([
+  'CERT_HAS_EXPIRED',
+  'CERT_NOT_YET_VALID',
+  'CERT_REVOKED',
+  'CERT_UNTRUSTED',
+  'CERT_REJECTED',
+  'DEPTH_ZERO_SELF_SIGNED_CERT',
+  'SELF_SIGNED_CERT_IN_CHAIN',
+  'UNABLE_TO_GET_ISSUER_CERT',
+  'UNABLE_TO_GET_ISSUER_CERT_LOCALLY',
+  'UNABLE_TO_VERIFY_LEAF_SIGNATURE',
+  'ERR_TLS_CERT_ALTNAME_INVALID',
+]);
+
+/** Transport error code to class. NXDOMAIN means the host is gone; a rejected certificate means nobody can use it. */
+export const transportClass = (code) => (code === 'ENOTFOUND' || CERT_CODES.has(code) ? 'hard' : 'soft');
+
+/** Words for a transport code in a table row, a commit message or a webhook. */
+export const transportDetail = (code) => (CERT_CODES.has(code) ? `certificate rejected (${code})` : code);
+
+// ── Certificates and reminders ─────────────────────────────────────────────
+
+export const CERT_WARN_DAYS = 14;
+export const REMIND_HOURS = 24;
+
+/** Whole days until `validTo` (a Date, or the string tls.getPeerCertificate gives). */
+export const daysLeft = (validTo, nowMs) => Math.floor((new Date(validTo).getTime() - nowMs) / 86_400_000);
+
+/** The hosts whose certificate runs out within CERT_WARN_DAYS, soonest first, as "host (N days)". */
+export function certWarnings(certs, nowMs) {
+  return Object.entries(certs)
+    .map(([host, validTo]) => [host, daysLeft(validTo, nowMs)])
+    .filter(([, d]) => Number.isFinite(d) && d < CERT_WARN_DAYS)
+    .sort((a, b) => a[1] - b[1])
+    .map(([host, d]) => `${host} (${d < 0 ? 'expired' : `${d} days`})`);
+}
+
+/** True when something still needs attention and the last reminder is REMIND_HOURS old. */
+export function reminderDue(lastAt, nowMs, pending) {
+  if (!pending) return false;
+  return !lastAt || nowMs - Date.parse(lastAt) >= REMIND_HOURS * 3_600_000;
+}
+
+/**
+ * A raw TLS handshake to one host, or to one pinned edge with the host as SNI.
+ * `r` is `{authorized, error, code, validTo, ms}`. A pinned edge that does not
+ * answer TCP from the runner's network is `throttled`: mainland edges often
+ * drop US datacenter traffic, and that says nothing about users inside China.
+ */
+export function classifyTls(r, { pinned = false } = {}) {
+  if (r.code && CERT_CODES.has(r.code)) return verdict('hard', transportDetail(r.code), r.ms);
+  if (r.code) {
+    const silent = r.code === 'ETIMEDOUT' || r.code === 'timeout' || r.code === 'ECONNREFUSED';
+    return verdict(pinned && silent ? 'throttled' : transportClass(r.code), `${pinned ? 'pinned edge ' : ''}${r.code}`, r.ms);
+  }
+  if (!r.authorized) return verdict('hard', `certificate rejected (${r.error || 'unauthorized'})`, r.ms);
+  return verdict('ok', `certificate valid to ${new Date(r.validTo).toISOString().slice(0, 10)}`, r.ms);
+}
 
 const header = (headers, name) =>
   typeof headers?.get === 'function' ? headers.get(name) : (headers?.[name] ?? headers?.[name.toLowerCase()]);

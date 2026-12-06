@@ -80,5 +80,40 @@
     "bing_session_cn": { "hosts": ["www.bing.com", "cn.bing.com", "bing.com"], "paths": [] },
     "bing_free_cn": { "hosts": ["www.bing.com", "cn.bing.com", "bing.com"], "paths": [] },
     "openai": { "hosts": ["api.openai.com"], "paths": [] }
+  },
+  "tls": {
+    "_doc": "Every https host in pool, single and keyed gets one TLS handshake per run: the certificate must be valid, and one with under 14 days left is reminded about daily. 'hosts' adds the speech-to-text and voice hosts the app calls. 'pinned' checks an edge IP the app connects to directly, with the real host name as SNI; an edge that drops the runner's traffic counts as throttled, a rejected certificate as hard.",
+    "hosts": [
+      "acp-api.amivoice.com",
+      "api.cartesia.ai",
+      "api.deepgram.com",
+      "api.elevenlabs.io",
+      "api.gladia.io",
+      "api.gradium.ai",
+      "api.inworld.ai",
+      "api.rev.ai",
+      "api.speechify.ai",
+      "api.us-south.speech-to-text.watson.cloud.ibm.com",
+      "api.v8.unrealspeech.com",
+      "chinaeast2.stt.speech.azure.cn",
+      "dashscope-intl.aliyuncs.com",
+      "dashscope.aliyuncs.com",
+      "eastus.stt.speech.microsoft.com",
+      "eastus.tts.speech.microsoft.com",
+      "eu1.asr.api.speechmatics.com",
+      "global.rt.speechmatics.com",
+      "openapi.vito.ai",
+      "platform.modulate.ai",
+      "polly.us-east-1.amazonaws.com",
+      "speech.platform.bing.com",
+      "streaming.assemblyai.com",
+      "stt-rt.soniox.com",
+      "texttospeech.googleapis.com",
+      "us-speech.googleapis.com",
+      "voice.ap-southeast-1.bytepluses.com"
+    ],
+    "pinned": {
+      "qq_transmart": { "host": "transmart.qq.com", "ips": ["106.53.144.102"] }
+    }
   }
 }

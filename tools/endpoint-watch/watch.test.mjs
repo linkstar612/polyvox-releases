@@ -11,12 +11,15 @@ import {
   classifyGoogle,
   classifyKeyed,
   classifyMyMemory,
+  certWarnings,
+  classifyTls,
   classifyTransmart,
   edgeStableVersion,
   edgeSttCandidates,
   edgeTtsToken,
   orderPools,
   parseRustVendorTable,
+  reminderDue,
   spliceEdgeStt,
   spliceEndpoints,
   strike,
@@ -407,4 +410,54 @@ test('edge_stt: the committed clip is canonical 16 kHz mono s16 under 200 KB', (
   assert.equal(wav.toString('latin1', 36, 40), 'data');
   assert.deepEqual([wav.readUInt16LE(20), wav.readUInt16LE(22), wav.readUInt32LE(24), wav.readUInt16LE(34)], [1, 1, 16000, 16]);
   assert.equal(wav.readUInt32LE(40), wav.length - 44);
+});
+
+// ── Certificates and reminders ──────────────────────────────────────────────
+
+test('a rejected certificate is hard, not soft', () => {
+  assert.equal(transportClass('CERT_HAS_EXPIRED'), 'hard');
+  assert.equal(transportClass('ERR_TLS_CERT_ALTNAME_INVALID'), 'hard');
+  assert.equal(transportClass('ECONNRESET'), 'soft');
+  // Three runs (90 minutes) to down, where it used to take six.
+  const s = {};
+  assert.equal(strike(s, 'hard'), null);
+  assert.equal(strike(s, 'hard'), null);
+  assert.equal(strike(s, 'hard'), 'down');
+});
+
+test('tls: expired, unauthorized, pinned edge silent, valid', () => {
+  assert.equal(classifyTls({ code: 'CERT_HAS_EXPIRED', ms: 1 }).cls, 'hard');
+  assert.match(classifyTls({ code: 'CERT_HAS_EXPIRED', ms: 1 }).why, /certificate rejected/);
+  assert.equal(classifyTls({ authorized: false, error: '', code: null, ms: 1 }).cls, 'hard');
+  assert.equal(classifyTls({ code: 'timeout', ms: 1 }, { pinned: true }).cls, 'throttled');
+  assert.equal(classifyTls({ code: 'timeout', ms: 1 }).cls, 'soft');
+  assert.equal(classifyTls({ code: 'CERT_HAS_EXPIRED', ms: 1 }, { pinned: true }).cls, 'hard');
+  const ok = classifyTls({ authorized: true, code: null, validTo: 'Mar  1 12:00:00 2027 GMT', ms: 1 });
+  assert.equal(ok.cls, 'ok');
+  assert.match(ok.why, /2027-03-01/);
+});
+
+test('certificate warnings: under 14 days, soonest first', () => {
+  const now = Date.parse('2026-11-28T00:00:00Z');
+  const w = certWarnings(
+    { 'a.example': 'Dec  5 00:00:00 2026 GMT', 'b.example': 'Mar  1 00:00:00 2027 GMT', 'c.example': 'Nov 20 00:00:00 2026 GMT' },
+    now,
+  );
+  assert.deepEqual(w, ['c.example (expired)', 'a.example (7 days)']);
+});
+
+test('reminder: daily while something is pending, never when nothing is', () => {
+  const now = Date.parse('2026-11-28T12:00:00Z');
+  assert.equal(reminderDue(undefined, now, true), true);
+  assert.equal(reminderDue('2026-11-28T00:00:00Z', now, true), false);
+  assert.equal(reminderDue('2026-11-27T11:00:00Z', now, true), true);
+  assert.equal(reminderDue(undefined, now, false), false);
+});
+
+test('catalog: tls hosts are host names and every pinned edge has a host and IPs', () => {
+  for (const h of catalog.tls.hosts) assert.match(h, /^[a-z0-9.-]+$/);
+  for (const e of Object.values(catalog.tls.pinned)) {
+    assert.match(e.host, /^[a-z0-9.-]+$/);
+    assert.ok(e.ips.length > 0);
+  }
 });

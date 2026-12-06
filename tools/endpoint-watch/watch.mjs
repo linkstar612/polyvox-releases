@@ -26,6 +26,7 @@
 import { readFile, writeFile, appendFile } from 'node:fs/promises';
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import path from 'node:path';
+import tls from 'node:tls';
 import { fileURLToPath } from 'node:url';
 import {
   classifyBing,
@@ -34,16 +35,20 @@ import {
   classifyGoogle,
   classifyKeyed,
   classifyMyMemory,
+  classifyTls,
   classifyTransmart,
+  certWarnings,
   edgeStableVersion,
   edgeSttCandidates,
   edgeTtsToken,
   lineDiff,
   orderPools,
+  reminderDue,
   spliceEdgeStt,
   spliceEndpoints,
   strike,
   transportClass,
+  transportDetail,
   verdict,
 } from './lib.mjs';
 
@@ -80,7 +85,7 @@ async function timedFetch(url, init = {}) {
     return { status: res.status, headers: res.headers, body, ms: Math.round(performance.now() - t0) };
   } catch (e) {
     const code = e?.cause?.code || e?.name || 'error';
-    return { error: transportClass(code), detail: code, ms: Math.round(performance.now() - t0) };
+    return { error: transportClass(code), detail: transportDetail(code), ms: Math.round(performance.now() - t0) };
   }
 }
 
@@ -147,6 +152,60 @@ async function probeKeyed(spec) {
     body: post ? '{}' : undefined,
   });
   return classifyKeyed(r, spec);
+}
+
+// ── TLS handshakes ─────────────────────────────────────────────────────────
+//
+// fetch only says a request failed. This reads the certificate itself, so an
+// expired one is named, one about to expire is warned about, and the edge IP
+// the app pins (engines.<name>.edge_ips, compiled in for QQ TranSmart) is
+// checked with the real host name, which a DNS-based fetch never reaches.
+
+/** Host name to certificate expiry, filled by every handshake this run. */
+const certs = {};
+
+function handshake(host, ip) {
+  const t0 = performance.now();
+  return new Promise((resolve) => {
+    let done = false;
+    const finish = (r) => {
+      if (done) return;
+      done = true;
+      sock.destroy();
+      resolve({ ...r, ms: Math.round(performance.now() - t0) });
+    };
+    const sock = tls.connect({ host: ip || host, port: 443, servername: host, rejectUnauthorized: false, timeout: TIMEOUT_MS });
+    sock.once('secureConnect', () => {
+      const cert = sock.getPeerCertificate();
+      const err = sock.authorizationError ? String(sock.authorizationError) : '';
+      finish({ authorized: sock.authorized, error: err, code: err || null, validTo: cert?.valid_to });
+    });
+    sock.once('timeout', () => finish({ code: 'timeout' }));
+    sock.once('error', (e) => finish({ code: e?.code || e?.name || 'error' }));
+  });
+}
+
+async function probeTls({ host, ip }) {
+  const r = await handshake(host, ip);
+  if (r.validTo && !ip) certs[host] = r.validTo;
+  // An unauthorized certificate carries its reason as the code, so
+  // classifyTls names it; an accepted one has a code of null.
+  return classifyTls(r, { pinned: Boolean(ip) });
+}
+
+/** Every https host the catalog names, for one handshake each. */
+function catalogHosts() {
+  const hosts = new Set(catalog.tls?.hosts || []);
+  const add = (u) => {
+    try {
+      const url = new URL(u);
+      if (url.protocol === 'https:' || url.protocol === 'wss:') hosts.add(url.hostname);
+    } catch {}
+  };
+  for (const urls of Object.values(catalog.pool || {})) urls.forEach(add);
+  for (const spec of Object.values(catalog.single || {})) [spec.url, spec.session, spec.ws].forEach((u) => u && add(u));
+  for (const spec of Object.values(catalog.keyed || {})) add(spec.url);
+  return [...hosts].sort();
 }
 
 // ── Edge speech recognition ────────────────────────────────────────────────
@@ -346,6 +405,10 @@ function plan() {
   for (const [key, spec] of Object.entries(catalog.keyed || {})) {
     jobs.push([`keyed:${key}`, key, spec.url, () => probeKeyed(spec)]);
   }
+  for (const host of catalogHosts()) jobs.push([`tls:${host}`, 'tls', host, () => probeTls({ host })]);
+  for (const [key, edge] of Object.entries(catalog.tls?.pinned || {})) {
+    for (const ip of edge.ips) jobs.push([`pinned:${key} ${ip}`, key, `${edge.host} via ${ip}`, () => probeTls({ host: edge.host, ip })]);
+  }
   return jobs;
 }
 
@@ -458,9 +521,22 @@ async function main() {
     );
     changed = true;
   }
-  await writeFile(STATE, `${JSON.stringify(state, null, 2)}\n`);
 
   const transition = wentDown.length > 0 || recovered.length > 0;
+
+  // Once a day while anything is down or a certificate is close to expiry,
+  // say so again: a single alert on the day something broke is easy to miss,
+  // and QQ TranSmart then stayed down for weeks with no second word.
+  const stillDown = Object.entries(state.endpoints).filter(([, s]) => s.down).map(([id]) => id).sort();
+  const expiring = certWarnings(certs, Date.now());
+  const remind = !transition && reminderDue(state.reminded_at, Date.now(), stillDown.length > 0 || expiring.length > 0);
+  if (transition || remind) state.reminded_at = now;
+  await writeFile(STATE, `${JSON.stringify(state, null, 2)}\n`);
+  const reminder = clean(
+    [stillDown.length && `still down: ${stillDown.join(', ')}`, expiring.length && `certificate expiring: ${expiring.join(', ')}`]
+      .filter(Boolean)
+      .join('; '),
+  );
   const summary = clean(
     transition
       ? [
@@ -477,13 +553,17 @@ async function main() {
           : 'no change',
   );
   console.log(`\n${summary}`);
+  if (reminder) console.log(reminder);
   if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, `${table}\n\n${summary}\n`);
   if (process.env.GITHUB_OUTPUT) {
-    await appendFile(process.env.GITHUB_OUTPUT, `changed=${changed}\ntransition=${transition}\nsummary=${summary}\n`);
+    await appendFile(
+      process.env.GITHUB_OUTPUT,
+      `changed=${changed}\ntransition=${transition}\nsummary=${summary}\nremind=${remind}\nreminder=${reminder}\n`,
+    );
   }
   const hook = process.env.ENDPOINT_WATCH_WEBHOOK;
-  if (transition && hook) {
-    const msg = `Polyvox endpoint-watch: ${summary}`;
+  if ((transition || remind) && hook) {
+    const msg = `Polyvox endpoint-watch: ${transition ? summary : reminder}`;
     await fetch(hook, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },

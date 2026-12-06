@@ -85,3 +85,13 @@ jobs:
         run: |
           echo "::error::$SUMMARY"
           exit 1
+
+      # Once a day while anything is still down or a certificate is close to
+      # expiry, fail again so GitHub's failed-run email goes out again.
+      - name: Fail on a daily reminder
+        if: steps.watch.outputs.remind == 'true'
+        env:
+          REMINDER: ${{ steps.watch.outputs.reminder }}
+        run: |
+          echo "::error::$REMINDER"
+          exit 1
