@@ -1,9 +1,7 @@
 {
   "_doc": "Written by tools/endpoint-watch when an endpoint goes down or recovers, and weekly so the schedule stays enabled.",
   "heartbeat_at": "2026-12-02T16:43:02.889Z",
-  "down": [
-    "qq_transmart"
-  ],
+  "down": [],
   "endpoints": {
     "bing": {
       "down": false,
@@ -178,12 +176,6 @@
       "last": "ok",
       "ms": 1540,
       "last_ok": "2026-12-02T16:43:02.889Z"
-    },
-    "qq_transmart": {
-      "down": true,
-      "last": "soft",
-      "ms": 1355,
-      "last_ok": "2026-10-11T20:54:29.588Z"
     }
   }
 }

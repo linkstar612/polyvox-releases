@@ -13,7 +13,6 @@
   "single": {
     "bing": { "probe": "bing", "session": "https://www.bing.com/translator", "url": "https://www.bing.com/ttranslatev3" },
     "mymemory": { "probe": "mymemory", "url": "https://api.mymemory.translated.net/get" },
-    "qq_transmart": { "probe": "transmart", "url": "https://transmart.qq.com/api/imt" },
     "edge_stt": {
       "probe": "edge_stt",
       "url": "wss://speech.platform.bing.com/speech/recognition/edge/interactive/v1",
@@ -64,7 +63,6 @@
     "moonshot_global": { "hosts": ["*.moonshot.ai", "*.moonshot.cn"], "paths": [] },
     "openrouter": { "hosts": ["*.openrouter.ai"], "paths": [] },
     "mymemory": { "hosts": ["*.translated.net"], "paths": [] },
-    "qq_transmart": { "hosts": ["transmart.qq.com"], "paths": [] },
     "papago": { "hosts": ["papago.apigw.ntruss.com", "naveropenapi.apigw.ntruss.com"], "paths": [] },
     "plamo": { "hosts": ["api.platform.preferredai.jp"], "paths": [] },
     "alibaba": { "hosts": ["mt.aliyuncs.com", "mt.*.aliyuncs.com"], "paths": [] },
@@ -112,8 +110,6 @@
       "us-speech.googleapis.com",
       "voice.ap-southeast-1.bytepluses.com"
     ],
-    "pinned": {
-      "qq_transmart": { "host": "transmart.qq.com", "ips": ["106.53.144.102"] }
-    }
+    "pinned": {}
   }
 }

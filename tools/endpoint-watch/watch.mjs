@@ -24,7 +24,7 @@
 // every other manifest byte is left as it was.
 
 import { readFile, writeFile, appendFile } from 'node:fs/promises';
-import { createHash, randomBytes, randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import path from 'node:path';
 import tls from 'node:tls';
 import { fileURLToPath } from 'node:url';
@@ -36,7 +36,6 @@ import {
   classifyKeyed,
   classifyMyMemory,
   classifyTls,
-  classifyTransmart,
   certWarnings,
   edgeStableVersion,
   edgeSttCandidates,
@@ -119,31 +118,6 @@ async function probeMyMemory({ url }) {
   return classifyMyMemory(await timedFetch(u), PROBE);
 }
 
-async function probeTransmart({ url }) {
-  const body = {
-    header: {
-      fn: 'auto_translation',
-      client_key: `browser-chrome-141.0.0-Windows_10-${randomBytes(16).toString('hex')}-${Date.now()}`,
-    },
-    type: 'plain',
-    model_category: 'normal',
-    text_domain: 'general',
-    source: { lang: 'en', text_list: [PROBE] },
-    target: { lang: 'ja' },
-  };
-  const r = await timedFetch(url, {
-    method: 'POST',
-    headers: {
-      'User-Agent': BROWSER_UA,
-      'Content-Type': 'application/json',
-      Origin: 'https://transmart.qq.com',
-      Referer: 'https://transmart.qq.com/',
-    },
-    body: JSON.stringify(body),
-  });
-  return classifyTransmart(r, PROBE);
-}
-
 async function probeKeyed(spec) {
   const post = spec.method === 'POST';
   const r = await timedFetch(spec.url, {
@@ -158,7 +132,7 @@ async function probeKeyed(spec) {
 //
 // fetch only says a request failed. This reads the certificate itself, so an
 // expired one is named, one about to expire is warned about, and the edge IP
-// the app pins (engines.<name>.edge_ips, compiled in for QQ TranSmart) is
+// the app pins (engines.<name>.edge_ips, listed under catalog tls.pinned) is
 // checked with the real host name, which a DNS-based fetch never reaches.
 
 /** Host name to certificate expiry, filled by every handshake this run. */
@@ -390,7 +364,7 @@ async function probeEdgeStt(spec) {
   return verdict(v.cls, `${v.why}; no fix passed (${tried})`, v.ms);
 }
 
-const SINGLE = { bing: probeBing, mymemory: probeMyMemory, transmart: probeTransmart, edge_stt: probeEdgeStt };
+const SINGLE = { bing: probeBing, mymemory: probeMyMemory, edge_stt: probeEdgeStt };
 
 /** Every probe as [id, engine, label, run]. ids are stable state keys. */
 function plan() {

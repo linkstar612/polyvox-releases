@@ -13,7 +13,6 @@ import {
   classifyMyMemory,
   certWarnings,
   classifyTls,
-  classifyTransmart,
   edgeStableVersion,
   edgeSttCandidates,
   edgeTtsToken,
@@ -83,15 +82,12 @@ test('bing: session and translate classes', () => {
   assert.equal(classifyBing(status(502), P).cls, 'soft');
 });
 
-test('mymemory and transmart classes', () => {
+test('mymemory classes', () => {
   assert.equal(classifyMyMemory(ok200('{"responseStatus":200,"responseData":{"translatedText":"やあ"}}'), P).cls, 'ok');
   assert.equal(classifyMyMemory(ok200('{"responseStatus":200,"quotaFinished":true}'), P).cls, 'throttled');
   assert.equal(classifyMyMemory(ok200('{"responseStatus":"429"}'), P).cls, 'throttled');
   assert.equal(classifyMyMemory(ok200('{"responseStatus":403}'), P).cls, 'hard');
   assert.equal(classifyMyMemory(ok200('{"responseStatus":200,"responseData":{"translatedText":"Hello friend"}}'), P).cls, 'hard');
-  assert.equal(classifyTransmart(ok200('{"header":{"ret_code":"succ"},"auto_translation":["やあ"]}'), P).cls, 'ok');
-  assert.equal(classifyTransmart(ok200('{"header":{"ret_code":"error"}}'), P).cls, 'hard');
-  assert.equal(classifyTransmart(status(429), P).cls, 'throttled');
 });
 
 test('keyed: an auth error is alive, 404 is hard unless alive404', () => {

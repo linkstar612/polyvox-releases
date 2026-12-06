@@ -183,23 +183,6 @@ export function classifyMyMemory(r, probe) {
   return verdict('ok', 'translated', r.ms);
 }
 
-export function classifyTransmart(r, probe) {
-  const s = statusVerdict(r);
-  if (s) return s;
-  let j;
-  try {
-    j = JSON.parse(r.body);
-  } catch {
-    return verdict('hard', 'unparseable body', r.ms);
-  }
-  const out = j?.auto_translation?.[0];
-  if (j?.header?.ret_code !== 'succ' || typeof out !== 'string') {
-    return verdict('hard', `ret_code ${j?.header?.ret_code}`, r.ms);
-  }
-  if (untranslated(out, probe)) return verdict('hard', 'input came back untranslated', r.ms);
-  return verdict('ok', 'translated', r.ms);
-}
-
 /** Keyed APIs get no credentials: any answer below 500 (an auth error, mostly) means alive. */
 export function classifyKeyed(r, { alive404 = false } = {}) {
   if (r.error) return verdict(r.error, r.detail, r.ms);
