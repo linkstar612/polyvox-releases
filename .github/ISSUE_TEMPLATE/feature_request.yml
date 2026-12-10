@@ -1,0 +1,15 @@
+name: Feature request
+description: Something Polyvox should do that it does not.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What you are trying to do
+      description: Describe the situation, not only the feature. What were you doing when you missed it?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help

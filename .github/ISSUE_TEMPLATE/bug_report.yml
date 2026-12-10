@@ -1,0 +1,44 @@
+name: Bug report
+description: Something in Polyvox does not work the way the docs say it should.
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Polyvox version
+      description: Settings > About shows it.
+      placeholder: 2026.12.1-beta.7
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Windows 11
+        - Windows 10
+        - Linux
+        - Steam Deck
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open Settings > Devices
+        2. Pick a microphone
+        3. Speak
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log lines
+      description: Paste the lines around the problem from the log, or attach the bug report zip the app can save. Remove anything private first.
+      render: text

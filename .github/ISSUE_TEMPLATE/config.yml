@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Help with setup or a feature
+    url: https://polyvox-1zg.pages.dev/docs/
+    about: The docs cover setup, every feature and the usual fixes.
+  - name: Ask in the Discord
+    url: https://discord.gg/r89VPEyQme
+    about: Questions, ideas and quick help.
+  - name: Report a security problem
+    url: https://github.com/linkstar612/polyvox-releases/security/policy
+    about: Please report vulnerabilities privately, never in a public issue.
