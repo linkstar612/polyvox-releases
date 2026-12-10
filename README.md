@@ -19,17 +19,27 @@ covered in the [docs](https://polyvox-1zg.pages.dev/docs/).
 
 ## Check a download
 
-The full Windows installers (`PolyvoxVRC-win-Setup.exe` and its `-avx512` and
-`-compat` versions) have a `.minisig` signature beside them on each release.
-Check one with [minisign](https://jedisct1.github.io/minisign/) and this public
-key:
+Each release has `SHA256SUMS.txt` and `SIGNATURES.txt`. To check that a file
+arrived whole, put `SHA256SUMS.txt` next to it:
+
+```sh
+sha256sum -c --ignore-missing SHA256SUMS.txt    # Linux, Git Bash or WSL
+```
+
+On Windows PowerShell, compare `Get-FileHash .\PolyvoxVRC-win-Setup.exe` with
+that file's line in `SHA256SUMS.txt`.
+
+A checksum shows the file is intact, not who made it. The full Windows
+installers (`PolyvoxVRC-win-Setup.exe` and its `-avx512` and `-compat`
+versions) also have a `.minisig` signature beside them. Check one with
+[minisign](https://jedisct1.github.io/minisign/) and the release key:
 
 ```sh
 minisign -Vm PolyvoxVRC-win-Setup.exe -P RWTkkh+mJu83k9mVbgiLAm/RGNvGvksFMl6hJ/MWDnFR3gyYqYY1HVe6
 ```
 
-The update packages are signed with the same key, and the app checks that
-signature before it installs an update.
+The same key signs the update packages, and the app checks that signature
+before it installs an update.
 
 ## What is in this repository
 
