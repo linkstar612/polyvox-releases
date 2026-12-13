@@ -20,7 +20,7 @@ covered in the [docs](https://polyvox-1zg.pages.dev/docs/).
 ## Check a download
 
 Each release has `SHA256SUMS.txt` and `SIGNATURES.txt`. To check that a file
-arrived whole, put `SHA256SUMS.txt` next to it:
+arrived whole, put `SHA256SUMS.txt` next to it and run this
 
 ```sh
 sha256sum -c --ignore-missing SHA256SUMS.txt    # Linux, Git Bash or WSL
@@ -32,7 +32,7 @@ that file's line in `SHA256SUMS.txt`.
 A checksum shows the file is intact, not who made it. The full Windows
 installers (`PolyvoxVRC-win-Setup.exe` and its `-avx512` and `-compat`
 versions) also have a `.minisig` signature beside them. Check one with
-[minisign](https://jedisct1.github.io/minisign/) and the release key:
+[minisign](https://jedisct1.github.io/minisign/) and the release key like this
 
 ```sh
 minisign -Vm PolyvoxVRC-win-Setup.exe -P RWTkkh+mJu83k9mVbgiLAm/RGNvGvksFMl6hJ/MWDnFR3gyYqYY1HVe6
