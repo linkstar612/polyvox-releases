@@ -1,499 +1,501 @@
 {
   "_doc": "Written by tools/endpoint-watch when an endpoint goes down or recovers, and weekly so the schedule stays enabled.",
-  "heartbeat_at": "2026-12-09T18:49:06.435Z",
-  "down": [],
+  "heartbeat_at": "2026-12-16T07:58:26.958Z",
+  "down": [
+    "bing"
+  ],
   "endpoints": {
     "bing": {
-      "down": false,
-      "last": "ok",
-      "ms": 637,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "down": true,
+      "last": "soft",
+      "ms": 191,
+      "last_ok": "2026-12-12T09:23:15.048Z"
     },
     "edge_stt": {
       "down": false,
       "last": "ok",
-      "ms": 7088,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 7103,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "google_free https://clients5.google.com/translate_a/t?client=dict-chrome-ex": {
       "down": false,
       "last": "ok",
-      "ms": 131,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 1882,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "google_free https://translate.google.com/translate_a/single?client=gtx": {
       "down": false,
       "last": "ok",
-      "ms": 118,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 106,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "google_free https://translate.google.com/translate_a/t?client=dict-chrome-ex": {
       "down": false,
       "last": "ok",
-      "ms": 124,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 106,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "google_free https://translate.googleapis.com/translate_a/single?client=gtx": {
       "down": false,
       "last": "ok",
-      "ms": 164,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 1909,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "google_free https://translate.googleapis.com/translate_a/t?client=gtx": {
       "down": false,
       "last": "ok",
-      "ms": 126,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 1876,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "keyed:alibaba": {
       "down": false,
       "last": "ok",
-      "ms": 1592,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 1267,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "keyed:azure_translator": {
       "down": false,
       "last": "ok",
-      "ms": 5701,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 5767,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "keyed:azure_translator_cn": {
       "down": false,
       "last": "ok",
-      "ms": 6629,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 6922,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "keyed:baidu": {
       "down": false,
       "last": "ok",
-      "ms": 1785,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 1671,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "keyed:caiyun": {
       "down": false,
       "last": "ok",
-      "ms": 6630,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 6553,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "keyed:deepl_free": {
       "down": false,
       "last": "ok",
-      "ms": 5903,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 6076,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "keyed:deepl_pro": {
       "down": false,
       "last": "ok",
-      "ms": 5949,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 6110,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "keyed:deepseek": {
       "down": false,
       "last": "ok",
-      "ms": 566,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 426,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "keyed:gemini": {
       "down": false,
       "last": "ok",
-      "ms": 132,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 96,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "keyed:google_tllm": {
       "down": false,
       "last": "ok",
-      "ms": 5610,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 5841,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "keyed:groq": {
       "down": false,
       "last": "ok",
-      "ms": 406,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 265,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "keyed:moonshot": {
       "down": false,
       "last": "ok",
-      "ms": 1813,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 1434,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "keyed:moonshot_global": {
       "down": false,
       "last": "ok",
-      "ms": 580,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 548,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "keyed:openai": {
       "down": false,
       "last": "ok",
-      "ms": 188,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 132,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "keyed:openrouter": {
       "down": false,
       "last": "ok",
-      "ms": 326,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 207,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "keyed:papago": {
       "down": false,
       "last": "ok",
-      "ms": 5732,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 5741,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "keyed:plamo": {
       "down": false,
       "last": "ok",
-      "ms": 5772,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 5804,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "keyed:tencent": {
       "down": false,
       "last": "ok",
-      "ms": 6188,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 5958,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "keyed:volcano": {
       "down": false,
       "last": "ok",
-      "ms": 7364,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 6580,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "keyed:yandex": {
       "down": false,
       "last": "ok",
-      "ms": 6150,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 6211,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "keyed:youdao": {
       "down": false,
       "last": "ok",
-      "ms": 6650,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 6365,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "mymemory": {
       "down": false,
       "last": "ok",
-      "ms": 1551,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 800,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:acp-api.amivoice.com": {
       "down": false,
       "last": "ok",
-      "ms": 1342,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 971,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:api-free.deepl.com": {
       "down": false,
       "last": "ok",
-      "ms": 1291,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 1091,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:api.cartesia.ai": {
       "down": false,
       "last": "ok",
-      "ms": 1172,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 932,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:api.cognitive.microsofttranslator.com": {
       "down": false,
       "last": "ok",
-      "ms": 1249,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 1118,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:api.deepgram.com": {
       "down": false,
       "last": "ok",
-      "ms": 1324,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 1072,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:api.deepl.com": {
       "down": false,
       "last": "ok",
-      "ms": 1446,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 1356,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:api.deepseek.com": {
       "down": false,
       "last": "ok",
-      "ms": 1210,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 1023,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:api.elevenlabs.io": {
       "down": false,
       "last": "ok",
-      "ms": 1263,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 1030,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:api.fanyi.baidu.com": {
       "down": false,
       "last": "ok",
-      "ms": 1999,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 1707,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:api.gladia.io": {
       "down": false,
       "last": "ok",
-      "ms": 1878,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 1921,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:api.gradium.ai": {
       "down": false,
       "last": "ok",
-      "ms": 1591,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 1333,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:api.groq.com": {
       "down": false,
       "last": "ok",
-      "ms": 1554,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 1281,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:api.interpreter.caiyunai.com": {
       "down": false,
       "last": "ok",
-      "ms": 1738,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 1526,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:api.inworld.ai": {
       "down": false,
       "last": "ok",
-      "ms": 1749,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 1486,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:api.moonshot.ai": {
       "down": false,
       "last": "ok",
-      "ms": 1690,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 1500,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:api.moonshot.cn": {
       "down": false,
       "last": "ok",
-      "ms": 2656,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 2138,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:api.mymemory.translated.net": {
       "down": false,
       "last": "ok",
-      "ms": 2041,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 1799,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:api.openai.com": {
       "down": false,
       "last": "ok",
-      "ms": 1829,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 1551,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:api.platform.preferredai.jp": {
       "down": false,
       "last": "ok",
-      "ms": 2007,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 1673,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:api.rev.ai": {
       "down": false,
       "last": "ok",
-      "ms": 2208,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 1754,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:api.speechify.ai": {
       "down": false,
       "last": "ok",
-      "ms": 2059,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 1688,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:api.translator.azure.cn": {
       "down": false,
       "last": "ok",
-      "ms": 4363,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 3366,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:api.us-south.speech-to-text.watson.cloud.ibm.com": {
       "down": false,
       "last": "ok",
-      "ms": 2165,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 1824,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:api.v8.unrealspeech.com": {
       "down": false,
       "last": "ok",
-      "ms": 2197,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 1874,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:chinaeast2.stt.speech.azure.cn": {
       "down": false,
       "last": "ok",
-      "ms": 3762,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 5274,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:clients5.google.com": {
       "down": false,
       "last": "ok",
-      "ms": 3341,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 2974,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:dashscope-intl.aliyuncs.com": {
       "down": false,
       "last": "ok",
-      "ms": 4055,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 3515,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:dashscope.aliyuncs.com": {
       "down": false,
       "last": "ok",
-      "ms": 4234,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 3638,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:eastus.stt.speech.microsoft.com": {
       "down": false,
       "last": "ok",
-      "ms": 3888,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 3342,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:eastus.tts.speech.microsoft.com": {
       "down": false,
       "last": "ok",
-      "ms": 3906,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 3382,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:eu1.asr.api.speechmatics.com": {
       "down": false,
       "last": "ok",
-      "ms": 3975,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 3347,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:generativelanguage.googleapis.com": {
       "down": false,
       "last": "ok",
-      "ms": 3936,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 3348,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:global.rt.speechmatics.com": {
       "down": false,
       "last": "ok",
-      "ms": 4085,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 3636,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:mt.cn-shanghai.aliyuncs.com": {
       "down": false,
       "last": "ok",
-      "ms": 4368,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 3951,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:openapi.vito.ai": {
       "down": false,
       "last": "ok",
-      "ms": 4484,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 3996,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:openapi.youdao.com": {
       "down": false,
       "last": "ok",
-      "ms": 5027,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 4410,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:openrouter.ai": {
       "down": false,
       "last": "ok",
-      "ms": 4055,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 4009,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:papago.apigw.ntruss.com": {
       "down": false,
       "last": "ok",
-      "ms": 4699,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 4563,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:platform.modulate.ai": {
       "down": false,
       "last": "ok",
-      "ms": 4719,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 4659,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:polly.us-east-1.amazonaws.com": {
       "down": false,
       "last": "ok",
-      "ms": 4758,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 4700,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:speech.platform.bing.com": {
       "down": false,
       "last": "ok",
-      "ms": 4706,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 4630,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:streaming.assemblyai.com": {
       "down": false,
       "last": "ok",
-      "ms": 4847,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 4743,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:stt-rt.soniox.com": {
       "down": false,
       "last": "ok",
-      "ms": 4749,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 4753,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:texttospeech.googleapis.com": {
       "down": false,
       "last": "ok",
-      "ms": 4766,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 4758,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:tmt.tencentcloudapi.com": {
       "down": false,
       "last": "ok",
-      "ms": 4944,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 5065,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:translate.api.cloud.yandex.net": {
       "down": false,
       "last": "ok",
-      "ms": 5508,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 5689,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:translate.google.com": {
       "down": false,
       "last": "ok",
-      "ms": 4908,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 5038,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:translate.googleapis.com": {
       "down": false,
       "last": "ok",
-      "ms": 4903,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 5056,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:translate.volcengineapi.com": {
       "down": false,
       "last": "ok",
-      "ms": 5590,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 5692,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:translation.googleapis.com": {
       "down": false,
       "last": "ok",
-      "ms": 5252,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 5399,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:us-speech.googleapis.com": {
       "down": false,
       "last": "ok",
-      "ms": 5285,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 5394,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:voice.ap-southeast-1.bytepluses.com": {
       "down": false,
       "last": "ok",
-      "ms": 5438,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 5589,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     },
     "tls:www.bing.com": {
       "down": false,
       "last": "ok",
-      "ms": 5453,
-      "last_ok": "2026-12-09T18:49:06.435Z"
+      "ms": 5558,
+      "last_ok": "2026-12-16T07:58:26.958Z"
     }
   }
 }
