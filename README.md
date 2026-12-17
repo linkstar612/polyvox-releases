@@ -53,7 +53,7 @@ before it installs an update.
 ## Help
 
 Ask in the [Discord](https://discord.gg/r89VPEyQme), or email
-terry61295@gmail.com with your Polyvox version from Settings > About.
+support@getpolyvox.com with your Polyvox version from Settings > About.
 
 ## License
 
