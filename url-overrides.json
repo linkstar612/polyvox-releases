@@ -29,5 +29,12 @@
     "48c84f0c7cfd897164a5fabdef3fa8249e60482e1f2c86a178eecddf67e3b367"
   ],
   "unbanned_accounts": [],
-  "banned_ips": []
+  "banned_ips": [],
+  "regional_urls": {
+    "cn": {
+      "speechcpp_runtime_win_vulkan_x64": "https://www.modelscope.cn/models/linkstar612/polyvox-models/resolve/master/speechcpp/speech-0.19.0-windows-x64-vulkan.zip",
+      "speechcpp_runtime_linux_vulkan_x64": "https://www.modelscope.cn/models/linkstar612/polyvox-models/resolve/master/speechcpp/speech-0.19.0-linux-x64-vulkan.zip",
+      "speechcpp_runtime_mac_arm64": "https://www.modelscope.cn/models/linkstar612/polyvox-models/resolve/master/speechcpp/speech-0.19.0-macos-arm64-metal.zip"
+    }
+  }
 }
