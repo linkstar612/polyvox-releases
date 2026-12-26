@@ -1,7 +1,7 @@
 # Polyvox releases
 
-Public builds of [Polyvox](https://getpolyvox.com), live captions and
-translation for VRChat, from HGM LLC. The app's source is private; this
+Public builds of [Polyvox](https://getpolyvox.com), a VRChat translator that
+helps you learn a language, from HGM LLC. The app's source is private; this
 repository holds the releases, the update packages the app installs, and the
 endpoint list the app reads at start.
 
