@@ -1,6 +1,9 @@
 {
-  "version": 2,
-  "urls": {},
+  "version": 3,
+  "urls": {
+    "parakeet_tdt_v3_encoder_int8": "https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx/resolve/14bad591109f9512ad41f964d38c55b3c5d4a67e/encoder-model.int8.onnx",
+    "parakeet_tdt_v3_decoder_int8": "https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx/resolve/a332dd0b85e0d8c8486ef1b833aea3e89213d725/decoder_joint-model.int8.onnx"
+  },
   "endpoints": {
     "google_free": [
       "https://translate.googleapis.com/translate_a/single?client=gtx",
