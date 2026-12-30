@@ -47,8 +47,6 @@ before it installs an update.
 |---|---|
 | Releases | The installers, the update packages (`.nupkg`) and `latest.json`, which the in-app updater reads |
 | `url-overrides.json` | The translation endpoints the app tries, healthiest first |
-| `endpoint-health.json` | Which endpoints are up, written by the endpoint watch |
-| `tools/endpoint-watch/`, `.github/workflows/endpoint-watch.yml` | Probes every endpoint every 30 minutes and reorders `url-overrides.json` |
 
 ## Help
 
